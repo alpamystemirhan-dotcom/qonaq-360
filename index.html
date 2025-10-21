@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qonaq 360° — Этно Инновациялық Экожүйе</title>
+  <style>
+    :root {
+      --bg: linear-gradient(135deg, #fff8dc, #fae5b8);
+      --accent: #b45309;
+      --accent2: #92400e;
+      --text: #3b2f2f;
+      --white: #fffdf5;
+      --radius: 20px;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    * {box-sizing: border-box; margin: 0; padding: 0;}
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* ===== Navbar ===== */
+    header {
+      background: #fff8e7;
+      box-shadow: var(--shadow);
+      border-radius: 0 0 var(--radius) var(--radius);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.6rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav a {
+      margin: 0 1rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      padding: 4rem 1rem;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      width: 90%;
+      max-width: 1000px;
+      margin: 2rem auto;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #5b4630;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn-main {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #fff;
+      padding: 0.8rem 1.6rem;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(146, 64, 14, 0.3);
+    }
+
+    .btn-main:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(146, 64, 14, 0.4);
+    }
+
+    /* ===== Services ===== */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem auto;
+      width: 90%;
+      max-width: 1000px;
+    }
+
+    .card {
+      background: #fffaf0;
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border-left: 6px solid var(--accent);
+      text-align: left;
+    }
+
+    .card:hover {
+      background: #fff3df;
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      color: var(--accent2);
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      color: #5b4630;
+      margin-bottom: 1rem;
+    }
+
+    .card a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .card a:hover {
+      color: var(--accent2);
+    }
+
+    /* ===== Ethno Ornament ===== */
+    .ornament {
+      width: 100%;
+      height: 12px;
+      background: repeating-linear-gradient(
+        45deg,
+        #b45309,
+        #b45309 10px,
+        #f0c987 10px,
+        #f0c987 20px
+      );
+      border-radius: var(--radius);
+      margin: 2rem 0;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: #fff8e7;
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 1.2rem;
+      color: #4b3b29;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+    }
+
+    /* ===== Animation ===== */
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+      }
+      nav {margin-top: 0.5rem;}
+      .hero h1 {font-size: 2rem;}
+      .card {text-align: center;}
+    }
+  </style>
+  <script src="js/lang.js" defer></script>
+
+</head>
+<body>
+  <header>
+    <div class="logo">Qonaq 360°</div>
+    <nav>
+      <a href="index.html" data-key="home" style="color: var(--accent); font-weight: 600;">Басты бет</a>
+      <a href="smart-order.html" data-key="smart">Smart Order</a>
+      <a href="zero-waste.html" data-key="zero">Zero Waste</a>
+      <a href="almaty-map.html" data-key="map">Карта питания</a>
+      <a href="subscriptions.html" data-key="subscriptions">Подпискалар</a>
+      <a href="services.html" data-key="services">Инфо</a>
+      <a href="about.html" data-key="contact">Біз туралы</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Qonaq 360° — Этно инновациялық тағам экожүйесі</h1>
+      <p>
+        Дәстүр мен технологияны біріктіріп, тамақ мәдениетін жаңа деңгейге көтереміз.
+        <br>
+        Smart Order, Zero Waste және AI шешімдері арқылы тұрақты даму мен тиімді қызмет көрсетуді қамтамасыз етеміз.
+      </p>
+      <a href="smart-order.html" class="btn-main">Қызметтерді көру</a>
+    </section>
+
+    <div class="ornament"></div>
+
+    <section class="services">
+      <div class="card">
+        <h3>🍽️ Smart Order</h3>
+        <p>AI көмегімен тапсырысты тез және ыңғайлы басқару жүйесі. Клиент талғамына сай мәзір ұсынады.</p>
+        <a href="smart-order.html">Толығырақ →</a>
+      </div>
+
+      <div class="card">
+        <h3>♻️ Zero Waste</h3>
+        <p>Қоқысты қайта өңдеп, бонус жинау жүйесі. Экологиялық таза болашаққа үлес қос!</p>
+        <a href="zero-waste.html">Толығырақ →</a>
+      </div>
+
+      <div class="card">
+        <h3>🌿 Біз туралы</h3>
+        <p>Qonaq 360° — ұлттық мәдениетті сақтай отырып, жаңа технологияларды қолданатын команда.</p>
+        <a href="about.html">Командамен танысу →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Qonaq 360° | Этно-инновациялық тағам жүйесі 🌾
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      console.log("Qonaq 360° басты бет жүктелді ✅");
+    });
+  </script>
+</body>
+</html>

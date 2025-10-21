@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QONAQ 360° — Zero Waste</title>
+<style>
+  :root {
+    --bg: linear-gradient(135deg, #fff9ec, #e7f5dc);
+    --card: #ffffff;
+    --accent: #6ba23f;
+    --accent-dark: #3b6d1b;
+    --muted: #4b4b4b;
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(0,0,0,0.08);
+    --font: "Poppins", "Noto Sans", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--muted);
+    min-height: 100vh;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: var(--shadow);
+    position: sticky; top: 0; z-index: 100;
+  }
+
+  .logo {
+    font-weight: 800;
+    font-size: 1.3rem;
+    background: linear-gradient(90deg, var(--accent-dark), #b7d57e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  nav a {
+    text-decoration: none;
+    margin-left: 1rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  nav a:hover { color: var(--accent-dark); }
+
+  main {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 1rem;
+  }
+
+  .hero {
+    text-align: center;
+    background: var(--card);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+    color: var(--accent-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero p {
+    color: #444;
+    margin-bottom: 1rem;
+  }
+
+  .qr-section {
+    margin: 2rem auto;
+    text-align: center;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+  }
+
+  .qr-section img {
+    width: 180px;
+    border-radius: var(--radius);
+    margin: 1rem 0;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  }
+
+  .btn {
+    background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+    color: #fff;
+    border: none;
+    padding: 0.8rem 1.4rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+  }
+
+  .btn:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+  }
+
+  .bonus-info {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-top: 2rem;
+    box-shadow: var(--shadow);
+  }
+
+  .bonus-info h2 {
+    color: var(--accent-dark);
+    margin-bottom: 1rem;
+  }
+
+  .progress-container {
+    margin: 1rem auto;
+    background: #eef5e9;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 22px;
+    width: 80%;
+  }
+
+  .progress-bar {
+    background: linear-gradient(90deg, var(--accent), #b7d57e);
+    width: 0;
+    height: 100%;
+    transition: width 1s ease;
+  }
+
+  .eco-facts {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  .fact {
+    background: #f9fff4;
+    border: 1px solid #cfe5b8;
+    border-radius: var(--radius);
+    padding: 1rem;
+  }
+
+  footer {
+    margin-top: 3rem;
+    text-align: center;
+    padding: 1rem;
+    background: rgba(255,255,255,0.85);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: var(--shadow);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">QONAQ 360°</div>
+  <nav>
+      <a href="index.html" data-key="home">Басты бет</a>
+      <a href="smart-order.html" data-key="smart">Smart Order</a>
+      <a href="zero-waste.html" data-key="zero">Zero Waste</a>
+      <a href="almaty-map.html" data-key="map">Карта питания</a>
+      <a href="subscriptions.html" data-key="subscriptions">Подпискалар</a>
+      <a href="services.html" data-key="services">Инфо</a>
+      <a href="about.html" data-key="contact">Біз туралы</a>
+  </nav>  
+</header>
+
+<main>
+  <section class="hero">
+    <h1>♻️ Zero Waste жүйесі</h1>
+    <p>Қалдықсыз болашаққа бірге қадам жасайық!  
+       QONAQ 360° арқылы қайта өңделген өнімдерге бонус жинаңыз.</p>
+  </section>
+
+  <section class="qr-section">
+    <h2>Қайта өңдеу арқылы бонус алыңыз</h2>
+    <p>Қоқысты жіберіп, QR код арқылы бонустарыңызды алыңыз:</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?data=QONAQ360ZeroWasteBonus&size=180x180" alt="Zero Waste QR">
+    <div>
+      <button class="btn" id="scanBtn">QR сканерлеу</button>
+    </div>
+  </section>
+
+  <section class="bonus-info">
+    <h2>🎁 Сіздің бонус прогрессіңіз</h2>
+    <p id="bonusText">Бонустарыңызды жинау үшін қалдықтарды жіберіңіз.</p>
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="eco-facts">
+      <div class="fact">
+        🌿 <b>1 кг органикалық қалдық</b> — тыңайтқышқа айналады және 2 бонус береді.
+      </div>
+      <div class="fact">
+        🧃 <b>Пластик бөтелке</b> — қайта өңделіп, 0.5 бонус береді.
+      </div>
+      <div class="fact">
+        📦 <b>Картон</b> — қайта пайдалануға жарамды, 1 бонус.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2025 QONAQ 360° — Zero Waste · Экология · Бонустар · Қалдықсыз болашақ
+</footer>
+
+<script>
+let bonus = 0;
+
+document.getElementById("scanBtn").addEventListener("click", () => {
+  const wasteTypes = [
+    { name: "Органикалық қалдық", points: 2 },
+    { name: "Пластик бөтелке", points: 0.5 },
+    { name: "Картон", points: 1 },
+    { name: "Шыны ыдыс", points: 0.8 },
+    { name: "Металл банка", points: 1.2 }
+  ];
+
+  const randomWaste = wasteTypes[Math.floor(Math.random() * wasteTypes.length)];
+  bonus += randomWaste.points;
+  if (bonus > 10) bonus = 10;
+
+  const bar = document.getElementById("progressBar");
+  bar.style.width = (bonus * 10) + "%";
+
+  const text = document.getElementById("bonusText");
+  text.textContent = `${randomWaste.name} өңделді ✅ Сіз ${randomWaste.points.toFixed(1)} бонус алдыңыз! Жалпы бонус: ${bonus.toFixed(1)} / 10`;
+
+  if (bonus >= 10) {
+    text.textContent = "🎉 Құттықтаймыз! Сіз 10 бонус жинадыңыз. Жаңа тапсырыста 15% жеңілдік алыңыз!";
+    alert("🎉 Сіз 10 бонус жинадыңыз! Жаңа тапсырыста 15% жеңілдік беріледі!");
+  }
+});
+</script>
+</body>
+</html>

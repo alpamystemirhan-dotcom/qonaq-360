@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QONAQ 360° — Сертификация</title>
+
+  <style>
+    :root {
+      --green: #2e8b57;
+      --gold: #d4af37;
+      --blue: #0b74de;
+      --white: #ffffff;
+      --radius: 20px;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      --bg: linear-gradient(180deg, #fffef8, #f2fff0);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: #222;
+    }
+
+    header {
+      background: var(--white);
+      box-shadow: var(--shadow);
+      border-bottom: 4px solid rgba(212, 175, 55, 0.15);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: var(--green);
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      margin-left: 1rem;
+      transition: 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--green);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    h1 {
+      color: var(--blue);
+      margin-bottom: 0.5rem;
+    }
+
+    p.subtitle {
+      color: #555;
+      margin-bottom: 3rem;
+      font-size: 1.1rem;
+    }
+
+    .certs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .cert {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem 1.5rem;
+      border-top: 6px solid var(--gold);
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Kazakh_Ornament_2.svg/512px-Kazakh_Ornament_2.svg.png');
+      background-repeat: no-repeat;
+      background-size: 120px;
+      background-position: right top;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cert:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .cert h2 {
+      color: var(--green);
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .cert p {
+      text-align: left;
+      color: #444;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      background: var(--green);
+      color: var(--white);
+      padding: 0.7rem 1.5rem;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--blue);
+    }
+
+    footer {
+      text-align: center;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      border-top: 4px solid rgba(212, 175, 55, 0.15);
+      padding: 1rem;
+      margin-top: 3rem;
+    }
+
+    /* ----------- MODAL ----------- */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      color: #666;
+      cursor: pointer;
+    }
+
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 0.6rem;
+      margin: 0.5rem 0;
+      border-radius: var(--radius);
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    .submit-btn {
+      background: var(--gold);
+      color: var(--white);
+      font-weight: 600;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      background: var(--green);
+    }
+
+    .thank-you {
+      display: none;
+      text-align: center;
+      color: var(--green);
+      font-weight: 600;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">🍴 QONAQ 360°</div>
+    <nav>
+      <a href="index.html">Басты бет</a>
+      <a href="smart-order.html">Smart Order</a>
+      <a href="zero-waste.html">Zero Waste</a>
+      <a href="almaty-map.html">Карта</a>
+      <a href="subscriptions.html">Подписка</a>
+      <a href="certification.html" class="active">Сертификация</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Сертификация жүйесі</h1>
+    <p class="subtitle">QONAQ 360° платформасына тек сапалы және экологиялық жауапты заведениялар ғана қосылады 🌿</p>
+
+    <div class="certs">
+      <div class="cert">
+        <h2>HACCP сертификаты</h2>
+        <p>
+          HACCP — тағам қауіпсіздігін қамтамасыз ететін халықаралық стандарт.  
+          Бұл сертификат ресторанның барлық өндіріс кезеңдерінде қауіпсіздік шараларын сақтайтынын дәлелдейді.
+        </p>
+        <button class="btn" onclick="openModal('HACCP')">Сертификациядан өту</button>
+      </div>
+
+      <div class="cert">
+        <h2>Zero Waste Partner</h2>
+        <p>
+          Бұл бағдарлама экологиялық жауапкершілігі жоғары ресторандарға арналған.  
+          Тамақ қалдықтарын азайту, қайта өңдеу және энергия үнемдеу талаптары бар.
+        </p>
+        <button class="btn" onclick="openModal('Zero Waste Partner')">Сертификациядан өту</button>
+      </div>
+
+      <div class="cert">
+        <h2>EcoMenu Label</h2>
+        <p>
+          EcoMenu — мәзірдің экологиялық балансын бағалайтын жүйе.  
+          Әр тағамның көміртек ізі мен энергия тұтынуы есепке алынады.
+        </p>
+        <button class="btn" onclick="openModal('EcoMenu Label')">Сертификациядан өту</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2025 QONAQ 360° — Ұлттық стильдегі тұрақты даму платформасы</footer>
+
+  <!-- МОДАЛЬ -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3 id="certTitle"></h3>
+      <form id="certForm">
+        <input type="text" id="name" placeholder="Заведение атауы" required />
+        <input type="email" id="email" placeholder="Байланыс Email" required />
+        <input type="text" id="city" placeholder="Қала / Мекенжай" required />
+        <textarea id="desc" placeholder="Қосымша ақпарат (міндетті емес)"></textarea>
+        <select id="type" required>
+          <option value="">Заведение түрі</option>
+          <option>Ресторан</option>
+          <option>Қонақүй</option>
+          <option>Кафе</option>
+          <option>Столовая</option>
+        </select>
+        <button type="submit" class="submit-btn">Өтініш жіберу</button>
+      </form>
+      <div class="thank-you">✅ Өтінішіңіз қабылданды. Біз жақында хабарласамыз.</div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("modal");
+    const certTitle = document.getElementById("certTitle");
+    const form = document.getElementById("certForm");
+    const thankYou = document.querySelector(".thank-you");
+
+    function openModal(certName) {
+      modal.style.display = "flex";
+      certTitle.textContent = certName + " сертификациясына өтініш";
+      thankYou.style.display = "none";
+      form.style.display = "block";
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      form.style.display = "none";
+      thankYou.style.display = "block";
+      setTimeout(() => closeModal(), 2500);
+    });
+
+    window.onclick = function(event) {
+      if (event.target == modal) closeModal();
+    };
+  </script>
+</body>
+</html>

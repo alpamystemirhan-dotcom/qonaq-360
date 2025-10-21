@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Біз туралы | Qonaq 360°</title>
+  <style>
+    /* ===== Жалпы стиль ===== */
+    :root {
+      --bg: linear-gradient(135deg, #fefae0, #f5deb3);
+      --accent: #b45309;
+      --accent2: #92400e;
+      --text: #3b2f2f;
+      --card-bg: #fffdf5;
+      --radius: 20px;
+      --shadow: 0 4px 12px rgba(0,0,0,0.1);
+      --hover: #ffe9c7;
+    }
+
+    * {box-sizing: border-box; margin: 0; padding: 0;}
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    header {
+      background: #fff8e7;
+      box-shadow: var(--shadow);
+      border-radius: 0 0 var(--radius) var(--radius);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav a {
+      margin: 0 1rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* ===== Контент ===== */
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(180,83,9,0.1);
+      text-align: left;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    p.intro {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #5b4630;
+      font-size: 1.1rem;
+    }
+
+    /* ===== Команда ===== */
+    .team {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .member {
+      background: #fffaf0;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: 0.3s;
+      border-left: 6px solid var(--accent);
+    }
+
+    .member:hover {
+      background: var(--hover);
+      transform: translateY(-4px);
+    }
+
+    .member h3 {
+      color: var(--accent2);
+      margin-bottom: 0.4rem;
+    }
+
+    .member p {
+      font-size: 0.95rem;
+      color: #4b3b29;
+    }
+
+    /* ===== Байланыс ===== */
+    .contact {
+      margin-top: 2rem;
+      background: #fffaf0;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .contact a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .wa a{
+      color: #ffff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #fff;
+      padding: 0.7rem 1.3rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(146,64,14,0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(146,64,14,0.4);
+    }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      padding: 1.5rem;
+      color: #4b3b29;
+      font-weight: 500;
+    }
+
+    @media (max-width: 600px) {
+      nav {display: flex; flex-direction: column; align-items: center;}
+      nav a {margin: 0.4rem 0;}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Qonaq 360°</div>
+    <nav>
+      <a href="index.html" data-key="home" style="color: var(--accent); font-weight: 600;">Басты бет</a>
+      <a href="smart-order.html" data-key="smart">Smart Order</a>
+      <a href="zero-waste.html" data-key="zero">Zero Waste</a>
+      <a href="almaty-map.html" data-key="map">Карта питания</a>
+      <a href="subscriptions.html" data-key="subscriptions">Подпискалар</a>
+      <a href="services.html" data-key="services">Инфо</a>
+      <a href="about.html" data-key="contact" style="color: var(--accent2); font-weight: 600;">Біз туралы</a>
+    </nav>
+
+  </header>
+
+  <main class="container">
+    <h1>Біздің команда</h1>
+    <p class="intro">
+      Біз — ұлттық мәдениет пен инновацияны біріктіріп, заманауи экологиялық тамақтану жүйесін дамытатын команда.
+    </p>
+
+    <div class="team">
+      <div class="member">
+        <h3>Алпамыс</h3>
+        <p>WEB 3-2 — Веб-дизайнер.  
+         Сайттың құрылымын жасап, AI жүйесін және интерактивті демо-нұсқаны бағдарламалады.
+</p>
+      </div>
+
+      <div class="member">
+        <h3>Айым</h3>
+        <p>БД 3-1 — Банковское дело.  
+        Барлық бағыттарды үйлестіріп, команданың жұмысын басқарды және презентацияны дайындады.</p>
+      </div>
+
+      <div class="member">
+        <h3>Аружан</h3>
+        <p>БД 3-1 — Банковское дело.  
+         Табыстар мен шығындар моделін есептеп, жобаның қаржылық тиімділігін дәлелдеді.
+</p>
+      </div>
+
+      <div class="member">
+        <h3>Дамир</h3>
+        <p>БД 3-1 — Банковское дело.  
+        Бренд пен визуалды стильді жасады, жарнама және лояльдік бағдарламаны дайындады.
+</p>
+      </div>
+
+      <div class="member">
+        <h3>Нұрай</h3>
+        <p>ТХ 4-1 — Техник-технолог.  
+         Zero Waste жүйесін әзірлеп, эко-таңбалау және қайта өңдеу процесін жобалады.
+</p>
+      </div>
+    </div>
+
+    <div class="contact">
+      <h2>📞 Байланыс</h2>
+      <p>Бізге хабарласу үшін:</p>
+      <p><a href="https://wa.me/77066965711" target="_blank">+7 706 696 5711</a></p>
+      <p><a href="mailto:info@qonaq360.kz">info@qonaq360.kz</a></p>
+    <div class="wa"><a href="https://wa.me/77066965711" target="_blank" class="btn">WhatsApp арқылы жазу</a></div>
+    </div>
+  </main>
+
+  <footer>© 2025 Qonaq 360° | Этно-инновациялық команда 🌿</footer>
+
+  <script>
+    // future enhancement hooks
+    console.log("About page loaded successfully");
+  </script>
+</body>
+</html>

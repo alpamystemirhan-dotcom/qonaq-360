@@ -1,0 +1,178 @@
+/* ——— QONAQ 360° ETHNO MODERN STYLE ——— */
+
+:root {
+  --green: #2e8b57; /* ұлттық жасыл — табиғат пен өмір */
+  --gold: #d4af37; /* алтын — дәстүр мен байлық */
+  --white: #ffffff; /* тазалық */
+  --blue: #0077b6; /* көк — аспан мен сенім */
+  --bg: linear-gradient(135deg, #fefefe 0%, #f7fafc 100%);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --radius: 22px;
+  --transition: all 0.3s ease;
+  --font: "Poppins", "Inter", sans-serif;
+}
+
+/* ——— Global ——— */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font);
+}
+
+body {
+  background: var(--bg);
+  color: #1e293b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ——— Ornament (ою элементі фон ретінде) ——— */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url('../assets/images/ornament-bg.svg') repeat;
+  opacity: 0.07;
+  z-index: -1;
+}
+
+/* ——— Navbar ——— */
+.navbar {
+  background: var(--white);
+  box-shadow: var(--shadow);
+  border-bottom: 4px solid var(--gold);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.6rem;
+  background: linear-gradient(90deg, var(--green), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.navbar nav a {
+  color: var(--blue);
+  text-decoration: none;
+  margin: 0 0.8rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.navbar nav a:hover {
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+/* ——— Hero Section ——— */
+.hero {
+  text-align: center;
+  padding: 5rem 2rem;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  width: 90%;
+  max-width: 900px;
+  margin: 2rem auto;
+  border: 2px solid var(--gold);
+}
+
+.hero h1 {
+  background: linear-gradient(90deg, var(--green), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  color: #475569;
+  margin-bottom: 2rem;
+}
+
+/* ——— Buttons ——— */
+.btn-primary {
+  background: linear-gradient(90deg, var(--green), var(--gold));
+  color: var(--white);
+  padding: 0.9rem 1.8rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  box-shadow: 0 8px 18px rgba(46, 139, 87, 0.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(90deg, var(--blue), var(--gold));
+}
+
+/* ——— Cards ——— */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+  width: 90%;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  border: 2px solid rgba(212, 175, 55, 0.2);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+
+/* ——— Page ——— */
+.page {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.5rem;
+  width: 90%;
+  max-width: 900px;
+  margin: 2rem auto;
+  border-top: 5px solid var(--green);
+}
+
+.page h1 {
+  background: linear-gradient(90deg, var(--green), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+}
+
+.page p {
+  color: #475569;
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+}
+
+/* ——— Footer ——— */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: var(--white);
+  border-top: 4px solid var(--gold);
+  color: #334155;
+  font-weight: 500;
+  border-radius: var(--radius) var(--radius) 0 0;
+  margin-top: auto;
+}

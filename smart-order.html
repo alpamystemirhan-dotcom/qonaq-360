@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Order | Qonaq 360°</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #fff9ec, #fbe5b4);
+      font-family: "Poppins", sans-serif;
+      color: #3a2e1f;
+      margin: 0;
+      text-align: center;
+    }
+
+    .navbar {
+      background: #fff8e7;
+      padding: 1rem 2rem;
+      border-radius: 0 0 18px 18px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #b45309, #92400e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    nav a {
+      color: #5b3713;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover {
+      color: #b45309;
+    }
+
+    .container {
+      padding: 3rem 2rem;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      color: #7a4311;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, #b45309, #92400e);
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 18px;
+      cursor: pointer;
+      margin-top: 1rem;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #d97706, #b45309);
+    }
+
+    .form-box {
+      background: #fff8e7;
+      border-radius: 22px;
+      padding: 2rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-top: 2rem;
+      display: none;
+    }
+
+    input, select {
+      width: 90%;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border: 1px solid #e5c79c;
+      border-radius: 14px;
+      outline: none;
+      font-size: 1rem;
+      background: #fff;
+    }
+
+    .result-box {
+      background: #fff1db;
+      border-radius: 18px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      display: none;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    li {
+      list-style-type: none;
+      padding: 0.4rem 0;
+    }
+
+    .expert {
+      margin-top: 2rem;
+    }
+
+    footer {
+      background: #fff8e7;
+      padding: 1rem;
+      border-radius: 18px 18px 0 0;
+      margin-top: 3rem;
+      font-weight: 500;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Qonaq 360°</div>
+    <nav>
+      <a href="index.html" data-key="home">Басты бет</a>
+      <a href="smart-order.html" data-key="smart">Smart Order</a>
+      <a href="zero-waste.html" data-key="zero">Zero Waste</a>
+      <a href="almaty-map.html" data-key="map">Карта питания</a>
+      <a href="subscriptions.html" data-key="subscriptions">Подпискалар</a>
+      <a href="services.html" data-key="services">Инфо</a>
+      <a href="about.html" data-key="contact">Біз туралы</a>
+    </nav>
+</header>
+
+  <section class="container">
+    <h1>🤖 Smart Order жүйесі</h1>
+    <p>AI көмегімен сізге арналған дайын мәзірлер!</p>
+
+    <button class="btn" id="useAI">Қолдану</button>
+    <button class="btn" id="recommendAI">AI Recommend 🍽️</button>
+
+    <div class="form-box" id="formBox">
+      <h3>AI кеңесшіге ақпарат енгізіңіз 🧠</h3>
+      <input type="text" id="name" placeholder="Атыңыз">
+      <input type="number" id="weight" placeholder="Салмағыңыз (кг)">
+      <input type="text" id="allergy" placeholder="Алергияңыз бар тағамдар">
+      <select id="goal">
+        <option value="">Мақсатыңызды таңдаңыз</option>
+        <option value="slim">Арықтау</option>
+        <option value="muscle">Бұлшық жинау</option>
+        <option value="healthy">Дұрыс тамақтану</option>
+        <option value="energy">Энергия алу</option>
+        <option value="kazakh">Қазақ мәзірі</option>
+      </select>
+      <button class="btn" id="submitData">Жіберу ✅</button>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <h3>🍲 AI ұсынған мәзір</h3>
+      <ul id="recommendations"></ul>
+    </div>
+
+    <div class="expert">
+      <a href="https://wa.me/77066965711" target="_blank">
+        <button class="btn">Связаться с экспертом 📞</button>
+      </a>
+    </div>
+  </section>
+
+  <footer>© 2025 Qonaq 360° | Smart Order жүйесі</footer>
+
+  <script>
+    const useAI = document.getElementById("useAI");
+    const recommendAI = document.getElementById("recommendAI");
+    const formBox = document.getElementById("formBox");
+    const resultBox = document.getElementById("resultBox");
+    const submitData = document.getElementById("submitData");
+    const recommendationsList = document.getElementById("recommendations");
+
+    useAI.onclick = () => {
+      formBox.style.display = "block";
+      resultBox.style.display = "none";
+    };
+
+    recommendAI.onclick = () => {
+      const allMeals = [
+        "Қуырдақ", "Қымыз смузи", "Бауырсақ", "Қарақұмық ботқасы",
+        "Жас көкөніс салаты", "Тауық гриль", "Сиыр еті", "Көкөніс сорпасы",
+        "Қазы қосылған палау", "Балық сорпасы", "Айран мен жеміс", "Қуырылған күріш"
+      ];
+      showMeals(randomMeals(allMeals, 5));
+    };
+
+    submitData.onclick = () => {
+      const name = document.getElementById("name").value;
+      const weight = document.getElementById("weight").value;
+      const allergy = document.getElementById("allergy").value;
+      const goal = document.getElementById("goal").value;
+
+      if (!name || !weight || !goal) {
+        alert("Барлық өрістерді толтырыңыз!");
+        return;
+      }
+
+      const mealsByGoal = {
+        slim: ["Көкөніс салаты", "Балық буға пісірілген", "Қарақұмық ботқасы", "Кефир мен жаңғақ", "Жас жемістер"],
+        muscle: ["Сиыр еті", "Жасымық пен күріш", "Омлет", "Бұршақ ботқасы", "Протеин смузи"],
+        healthy: ["Қымыз", "Көкөніс сорпасы", "Жас жеміс салаты", "Тауық пен күріш", "Айран"],
+        energy: ["Жаңғақ пен бал", "Қымыз смузи", "Сұлы ботқасы", "Тауық бутерброды", "Жидек коктейлі"],
+        kazakh: ["Бешбармақ", "Қуырдақ", "Шұбат", "Құрт", "Ірімшік"]
+      };
+
+      let meals = mealsByGoal[goal] || [];
+
+      if (allergy) {
+        meals = meals.filter(m => !m.toLowerCase().includes(allergy.toLowerCase()));
+      }
+
+      const randomizedMeals = randomMeals(meals, 3 + Math.floor(Math.random() * 2)); // 3-5 тағам
+
+      const personalized = [`<li><strong>${name}</strong>, сізге арналған мәзір:</li>`]
+        .concat(randomizedMeals.map(m => `<li>${m}</li>`));
+
+      showMeals(personalized);
+    };
+
+    // Тағамдарды кездейсоқ таңдау функциясы
+    function randomMeals(meals, count) {
+      const shuffled = [...meals].sort(() => 0.5 - Math.random());
+      return shuffled.slice(0, count);
+    }
+
+    function showMeals(list) {
+      formBox.style.display = "none";
+      resultBox.style.display = "block";
+      recommendationsList.innerHTML = list.map(m => `<li>${m}</li>`).join("");
+      resultBox.scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
